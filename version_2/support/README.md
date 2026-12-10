@@ -16,3 +16,5 @@ Please check the main README file for instructions.
 - CNV.bed (Regions with known copy number variation that are removed from the analysis)
 
 - introns_to_remove.bed (introns from HLA-DRB1 and HLA-DQB1 genes with large InDels)
+
+- known_problems_to_exclude.txt 
