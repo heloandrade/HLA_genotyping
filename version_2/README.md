@@ -118,7 +118,7 @@ Example command:
 
 
 ## STEP 3 - Variant call using GATK 4
-# STEP 3A - Genotype using HaplotypeCaller in the GVCF mode
+### STEP 3A - Genotype using HaplotypeCaller in the GVCF mode
 Due to genotyping errors found throughout the analysis, we genotyped the data in three parts: (i) considering the entire MHC region, (ii) targeting two regions with heterozygotes that were not genotyped with the command used in (i), and (iii) specific SNPs that needed to be genotyped separately.
 
 i. For each sample, we ran GATK HaplotypeCaller in the GVCF mode, as shown in the example below: 
@@ -137,19 +137,19 @@ chr6:32580248–32580250
 
 #### Each of the three gVCF files was processed independently through GenomicsDBImport and joint genotyping before being concatenated into a single VCF file.
 
-# Step 3B - Combine GVCF files 
+### Step 3B - Combine GVCF files 
 After processing all samples in GVCF mode, we combined the individual GVCF files using GATK GenomicsDBImport (https://gatk.broadinstitute.org/hc/en-us/articles/360036883491-GenomicsDBImport) to create a single GenomicsDB workspace for downstream joint genotyping.
 
 Example command:
 > gatk GenomicsDBImport --genomicsdb-workspace-path DBImport --reference chr6.fasta --tmp-dir tmp -L chr6:29700000-33150000 --batch-size 100 -V sample1.g.vcf -V sample2.g.vcf -V sample3.g.vcf ...
 
-# Step 3C - Genotype GVCF file in a VCF
+### Step 3C - Genotype GVCF file in a VCF
 After importing all GVCF files into the GenomicsDB workspace, we performed joint genotyping using GATK GenotypeGVCFs.
 
 Example command:
 > gatk GenotypeGVCFs --reference chr6.fasta -V gendb://DBImport --dbsnp GCF_000001405.40_chr6.gz --output cohort.vcf
 
-# Concat the VCF files (from genotyping steps i, ii, and iii) and remove specific region
+#### Concat the VCF files (from genotyping steps i, ii, and iii) and remove specific region
 The regions corresponding to the targeted BED intervals were removed from the MHC-wide VCF using bcftools view. The same BED files (problematic_snps-noDQA1.bed and problematic_region.bed) were applied here to exclude these regions.
 > bcftools view -T ^problematic_region.bed -Oz -o MHC_noRegion.vcf.gz MHC.vcf.gz
 > bcftools view -T ^problematic_snps-noDQA1.bed -Oz -o MHC_noRegion-noSNPs.vcf.gz MHC_noRegion.vcf.gz
@@ -175,7 +175,7 @@ We applied filter procedures to reduce mapping and genotyping artifacts in the M
 > bcftools view --min-ac 1 trimmed.vcf > trimmed.minac.vcf
 > bcftools norm -f chr6.fasta trimmed.minac.vcf > normalized.vcf
 
-5. Large structural variant regions were also removed using a predefined BED file of problematic regions:
+5. Large structural variant regions were also removed using a predefined BED file of problematic regions **CNV.bed**:
 > bcftools view -T ^cnv.bed input.vcf > output.vcf
 
 6. We use GATK VQSR to filter out artifacts. We generated a custom high-confidence training resource using the select_for_VQSR.pl script together with the MHC_frequent.vcf dataset.
