@@ -12,3 +12,7 @@ Please check the main README file for instructions.
 - call_alleles.zip (please unzip - for allele calling)
 
 - chr6.fasta [download this](http://www.castelli-lab.net/download/download.php?file=support/chr6.zip)
+
+- CNV.bed (Regions with known copy number variation that are removed from the analysis)
+
+- introns_to_remove.bed (introns from HLA-DRB1 and HLA-DQB1 genes with large InDels)
