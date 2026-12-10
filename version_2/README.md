@@ -103,7 +103,7 @@ Using BWA MEM, map your reads against the reference genome, and sort it. You sho
 > bwa mem -R '@RG\tID:foo\tSM:foo' reference_genome R1.fastq R2.fastq | samtools sort - > sample.bam
 > samtools index sample.bam
 
-# Running hla-mapper 
+### Running hla-mapper ### 
 Get unbiased alignments with hla-mapper4. The sample name should be the same as the one used in the previous BWA step, such as:
 
 > hla-mapper dna threads=number_of_threads bam=sample.bam db=hla_mapper_database sample=Sample_name output=output_folder
