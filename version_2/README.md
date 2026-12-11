@@ -225,7 +225,7 @@ In this step, we reconstructed complete HLA gene sequences from the phased VCF g
 We used the provided script *hla-mapper_call_alleles.pl* to generate genomic, CDS, and protein sequences for each phased haplotype, as well as to identify known and potentially novel alleles. Before running the script, we compressed and indexed the phased VCF file using BGZIP and TABIX.
 
 Example command:
-> bash perl hla-mapper_call_alleles.pl -v whatshap.biallelic.shapeit.multi.vcf.gz -p HLA-B -o /path/to/allele_output/ -r chr6.fasta
+> perl hla-mapper_call_alleles.pl -v whatshap.biallelic.shapeit.multi.vcf.gz -p HLA-B -o /path/to/allele_output/ -r chr6.fasta
 
 The **/imgt_db/HLA folder** contains the IPD-IMGT/HLA reference database sequences used during allele identification.
 
