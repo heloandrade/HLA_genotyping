@@ -1,6 +1,6 @@
 
 # HLA genotyping, haplotyping, and allele calling from short-read next-generation sequencing data
-Version 2.0 (Jan 25th, 2023)
+Version 3.0 (Dec 11th, 2026)
 
 Author: Erick C. Castelli (erick.castelli@unesp.br)
 
